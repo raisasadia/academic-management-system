@@ -7,15 +7,17 @@ export default function Welcome(){
             <Destructuring/>
             <h2>Student Information</h2>
             <Student
-                name ="A"    
+                name ="A"   
                 department ="CSE"    
-                CGPA ={3.75}   
+                cgpa ={3.75}
+                skills = {["BACKEND","Frontend"]}
             />
             <hr />
             <Student
-                name ="A"    
+                name ="B"   
                 department ="EEE"    
-                CGPA ={3.55}     
+                cgpa ={3.55}
+                skills = {["DATABASE","CIRCUIT"]} 
             />
         </div>
     );
