@@ -11,13 +11,21 @@ export default function Welcome(){
                 department ="CSE"    
                 cgpa ={3.75}
                 skills = {["BACKEND","Frontend"]}
+                address ={{
+                    city: "Dhaka",
+                    postalCode: 1209
+                }}
             />
             <hr />
             <Student
                 name ="B"   
                 department ="EEE"    
                 cgpa ={3.55}
-                skills = {["DATABASE","CIRCUIT"]} 
+                skills = {["DATABASE","CIRCUIT"]}
+                address ={{
+                    city: "Rajshahi",
+                    postalCode: 6204
+                }}
             />
         </div>
     );
