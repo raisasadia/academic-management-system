@@ -109,3 +109,70 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #17213b;
+}
+
+.page-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 45px 24px;
+}
+
+.page-header {
+    margin-bottom: 40px;
+}
+
+.eyebrow {
+    color: #5268b5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.page-header h1 {
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.subtitle,
+.section-heading p {
+    color: #778198;
+    font-size: 14px;
+}
+
+.students-section {
+    margin-top: 45px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+@media (max-width: 650px) {
+    .student-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1 {
+        font-size: 27px;
+    }
+}
