@@ -70,7 +70,7 @@ h1,
 h2 {
   font-family: var(--heading);
   font-weight: 500;
-  color: var(--text-h);
+  color: black;
 }
 
 h1 {
@@ -146,6 +146,10 @@ body {
 .section-heading p {
     color: #778198;
     font-size: 14px;
+}
+
+.section-heading h2, .page-header h1 {
+    color: #988bcc;
 }
 
 .students-section {

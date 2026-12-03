@@ -1,5 +1,6 @@
 import Destructuring from './components/Destructuring';
 import Student from './components/Student';
+import Counter from './components/Counter';
 export default function Welcome(){
     return(
         <div className="page-container">
@@ -10,6 +11,7 @@ export default function Welcome(){
                     An overview of student information and skills.
                 </p>
             </header>
+            <Counter/>
             <section className="students-section">
                 <div className="section-heading">
                     <h2>Student Information</h2>
@@ -20,7 +22,7 @@ export default function Welcome(){
                     name ="Ava"   
                     department ="CSE"    
                     cgpa ={3.75}
-                    skills = {["BACKEND","Frontend"]}
+                    skills = {["Backend","Frontend"]}
                     address ={{
                         city: "Dhaka",
                         postalCode: 1209
@@ -30,7 +32,7 @@ export default function Welcome(){
                     name ="Barbara"   
                     department ="EEE"    
                     cgpa ={3.55}
-                    skills = {["DATABASE","CIRCUIT"]}
+                    skills = {["Database","Circuit"]}
                     address ={{
                         city: "Rajshahi",
                         postalCode: 6204

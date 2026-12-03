@@ -5,6 +5,10 @@
     padding: 24px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 28px;
+    min-height: 450px;
 }
 
 .student-card:hover {
@@ -17,6 +21,15 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
+}
+
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(300px, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 760px;
+    margin: 30px auto;
 }
 
 .student-avatar {
@@ -111,4 +124,10 @@
     color: #778198;
     font-size: 13px;
     margin: 0;
+}
+@media (max-width: 700px) {
+    .student-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
 }
