@@ -1,0 +1,133 @@
+.student-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 28px;
+    min-height: 450px;
+}
+
+.student-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(300px, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 760px;
+    margin: 30px auto;
+}
+
+.student-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #e9efff;
+    color: #4058b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.status-badge {
+    background: #e6f7ed;
+    color: #21834b;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.student-info h3 {
+    font-size: 21px;
+    color: #17213b;
+    margin: 0 0 6px;
+}
+
+.student-info p {
+    color: #778198;
+    font-size: 14px;
+    margin: 0;
+}
+
+.student-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.stat-box {
+    background: #f4f6fb;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-box span {
+    color: #778198;
+    font-size: 12px;
+}
+
+.stat-box strong {
+    font-size: 24px;
+    color: #344b9a;
+}
+
+.skills-section,
+.location-section {
+    margin-top: 20px;
+}
+
+.skills-section h4,
+.location-section h4 {
+    color: #26334d;
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tag {
+    background: #e9efff;
+    color: #344b9a;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.empty-message,
+.location-section p {
+    color: #778198;
+    font-size: 13px;
+    margin: 0;
+}
+@media (max-width: 700px) {
+    .student-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+}
