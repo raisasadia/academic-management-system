@@ -17,25 +17,34 @@ export default function Counter() {
             <div className="counter-buttons">
                 <button
                     className="btn-increase"
-                    onClick={() => setCount(count + 1)}
+                    onClick={increaseCount}
                 >
                     + Increase
                 </button>
 
                 <button
                     className="btn-decrease"
-                    onClick={() => count > 0 ? setCount(count - 1) : setCount(0)}
+                    onClick={decreaseCount}
                 >
                     − Decrease
                 </button>
 
                 <button
                     className="btn-reset"
-                    onClick={() => setCount(0)}
+                    onClick={resetCount}
                 >
                     Reset
                 </button>
             </div>
         </div>
     );
+    function increaseCount(){
+        setCount(count+1);
+    }
+    function decreaseCount(){
+        count>0 ? setCount(count-1) : resetCount();
+    }
+    function resetCount(){
+        setCount(0);
+    }
 }
