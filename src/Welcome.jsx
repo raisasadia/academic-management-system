@@ -31,6 +31,7 @@ const students = [
 
 export default function Welcome(){
     const [search, setSearch] = useState("");
+    const [department, setDepartment] = useState("All");
     const keyword = search.trim().toLowerCase();
 
     const filteredStudents = students.filter((student) => {
@@ -43,6 +44,9 @@ export default function Welcome(){
 
         return text.includes(keyword);
     });
+    const departmentMatch = students.filter((student) => {
+        return department === "All" || student.department === department;
+    });
     return(
         <div className="page-container">
             <input
@@ -52,9 +56,18 @@ export default function Welcome(){
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
             />
-
+            <select 
+                value={department}
+                className="dropdown-input"
+                onChange={(event) =>setDepartment(event.target.value)}>
+                    <option value="All">All departments</option>
+                    <option value="CSE">CSE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="Pharmacy">Pharmacy</option>
+            </select>
             {/* the table shows only when something is typed */}
             {keyword && <SearchBar studentData={filteredStudents} />}
+            {<SearchBar studentData={departmentMatch} />}
 
             <header className="page-header">
                 <p className="eyebrow">Welcome to the React Practice Project</p>
