@@ -33,20 +33,20 @@ export default function Student({
                     <strong>{skills.length}</strong>
                 </div>
             </div>
-            <div className="skill-section">
+            <div className="skills-section">
                 <h4>Skills</h4>
                 {skills.length > 0 ? (
                     <div className="skills-list">
                         {skills.map((skill, index) => {
                             return(
                                 <span className="skill-tag" key={index}>
-                                    {skill}<br/>
+                                    {skill}
                                 </span>
                             );
                         })}
                     </div>
                 ) : (
-                    <p className="empty-message">"No skills added yet.</p>
+                    <p className="empty-message">No skills added yet.</p>
                 )}
             </div>
             <div className="location-section">

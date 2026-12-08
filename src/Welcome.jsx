@@ -1,9 +1,61 @@
-import Destructuring from './components/Destructuring';
-import Student from './components/Student';
+import { useState } from 'react';
 import Counter from './components/Counter';
+import SearchBar from './components/SearchBar';
+import Student from './components/Student';
+
+const students = [
+    {
+        id: 1,
+        name: "Ava",
+        department: "CSE",
+        cgpa: 3.75,
+        skills: ["Backend", "Frontend"],
+        address: { city: "Dhaka", postalCode: 1209 }
+    },
+    {
+        id: 2,
+        name: "Ana",
+        department: "Pharmacy",
+        cgpa: 3.34,
+        skills: ["Medicine", "Chemicals"],
+        address: { city: "Khulna" }
+    },
+    {
+        id: 3,
+        name: "Barbara",
+        department: "EEE",
+        cgpa: 3.55,
+        skills: ["Database", "Circuit"]
+    }
+];
+
 export default function Welcome(){
+    const [search, setSearch] = useState("");
+    const keyword = search.trim().toLowerCase();
+
+    const filteredStudents = students.filter((student) => {
+        // put all of a student's values into one text, then look for the keyword
+        const text = [
+            student.name,
+            student.department,
+            ...student.skills
+        ].join(" ").toLowerCase();
+
+        return text.includes(keyword);
+    });
     return(
         <div className="page-container">
+            <input
+                type="text"
+                className="search-input"
+                placeholder="Search student..."
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+            />
+
+            {/* the table shows only when something is typed */}
+            {keyword && <SearchBar studentData={filteredStudents} />}
+
             <header className="page-header">
                 <p className="eyebrow">Welcome to the React Practice Project</p>
                 <h1>Student Dashboard</h1>
@@ -18,26 +70,16 @@ export default function Welcome(){
                     <p>Meet our students and explore their profiles.</p>
                 </div>
                 <div className="student-grid">
-                <Student
-                    name ="Ava"   
-                    department ="CSE"    
-                    cgpa ={3.75}
-                    skills = {["Backend","Frontend"]}
-                    address ={{
-                        city: "Dhaka",
-                        postalCode: 1209
-                    }}
-                />
-                <Student
-                    name ="Barbara"   
-                    department ="EEE"    
-                    cgpa ={3.55}
-                    skills = {["Database","Circuit"]}
-                    address ={{
-                        city: "Rajshahi",
-                        postalCode: 6204
-                    }}
-                />
+                    {students.map((student) => (
+                        <Student
+                            key={student.id}
+                            name={student.name}
+                            department={student.department}
+                            cgpa={student.cgpa}
+                            skills={student.skills}
+                            address={student.address}
+                        />
+                    ))}
                 </div>
             </section>
         </div>
