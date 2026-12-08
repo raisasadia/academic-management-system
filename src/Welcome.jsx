@@ -1,51 +1,61 @@
+import { useState } from 'react';
 import Counter from './components/Counter';
 import SearchBar from './components/SearchBar';
 import Student from './components/Student';
-import { useState } from 'react';
+
+const students = [
+    {
+        id: 1,
+        name: "Ava",
+        department: "CSE",
+        cgpa: 3.75,
+        skills: ["Backend", "Frontend"],
+        address: { city: "Dhaka", postalCode: 1209 }
+    },
+    {
+        id: 2,
+        name: "Ana",
+        department: "Pharmacy",
+        cgpa: 3.34,
+        skills: ["Medicine", "Chemicals"],
+        address: { city: "Khulna" }
+    },
+    {
+        id: 3,
+        name: "Barbara",
+        department: "EEE",
+        cgpa: 3.55,
+        skills: ["Database", "Circuit"]
+    }
+];
+
 export default function Welcome(){
     const [search, setSearch] = useState("");
-    const students = [
-        {
-            name: "Ava",
-            department: "CSE",
-            cgpa: 3.75,
-            skills: ["Backend", "Frontend"],
-            address: {
-                city: "Dhaka",
-                postalCode: 1209
-            }
-        },
-        {
-            name: "Ava",
-            department: "CSE",
-            cgpa: 3.34,
-            skills: ["Backend", "Frontend"],
-            address: {
-                city: "Dhaka",
-                postalCode: 1209
-            }
-        },
-        {
-            name: "Barbara",
-            department: "EEE",
-            cgpa: 3.55,
-            skills: ["Database", "Circuit"]
-        }
-    ];
+    const keyword = search.trim().toLowerCase();
+
     const filteredStudents = students.filter((student) => {
-        return student.name === search || student.department === search;
+        // put all of a student's values into one text, then look for the keyword
+        const text = [
+            student.name,
+            student.department,
+            ...student.skills
+        ].join(" ").toLowerCase();
+
+        return text.includes(keyword);
     });
     return(
         <div className="page-container">
-            <div>
-                <input
-                    type="text"
-                    placeholder="Search student..."
-                    onChange={(event) =>setSearch(event.target.value)}
-                />
-                <p>You are searching for: {search}</p>
-                <SearchBar studentData = {filteredStudents} />
-            </div>
+            <input
+                type="text"
+                className="search-input"
+                placeholder="Search student..."
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+            />
+
+            {/* the table shows only when something is typed */}
+            {keyword && <SearchBar studentData={filteredStudents} />}
+
             <header className="page-header">
                 <p className="eyebrow">Welcome to the React Practice Project</p>
                 <h1>Student Dashboard</h1>
@@ -60,16 +70,16 @@ export default function Welcome(){
                     <p>Meet our students and explore their profiles.</p>
                 </div>
                 <div className="student-grid">
-                {students.map((student) => (
-                    <Student
-                        key={student.name}
-                        name={student.name}
-                        department={student.department}
-                        cgpa={student.cgpa}
-                        skills={student.skills}
-                        address={student.address}
-                    />
-                ))}
+                    {students.map((student) => (
+                        <Student
+                            key={student.id}
+                            name={student.name}
+                            department={student.department}
+                            cgpa={student.cgpa}
+                            skills={student.skills}
+                            address={student.address}
+                        />
+                    ))}
                 </div>
             </section>
         </div>

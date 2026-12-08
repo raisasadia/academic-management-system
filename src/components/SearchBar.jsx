@@ -1,28 +1,29 @@
+import "./SearchBar.css";
 export default function SearchBar({ studentData }) {
     return (
-        <div>
-            <p>Matching students: {studentData.length}</p>
+        <div className="search-result">
+            <p className="result-count">Matched: {studentData.length}</p>
             <table>
                 <thead>
                     <tr>
-                        <td>Name</td>
-                        <td>Department</td>
-                        <td>CGPA</td>
-                        <td>Skills</td>
-                        <td>Address</td>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>CGPA</th>
+                        <th>Skills</th>
+                        <th>Address</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {studentData.map((data) => (
-                        <tr key={data.name}>
-                            <td>{data.name}</td>
-                            <td>{data.department}</td>
-                            <td>{data.cgpa}</td>
+                    {studentData.map((student, index) => (
+                        <tr key={index}>
+                            <td>{student.name}</td>
+                            <td>{student.department}</td>
+                            <td>{student.cgpa}</td>
+                            <td>{student.skills.join(", ")}</td>
                             <td>
-                                {data.skills.join(", ")}
-                            </td>
-                            <td>
-                                {data.address ? `${data.address?.city}, ${data.address?.postalCode}` : "Unknown location"}
+                                {student.address
+                                    ? `${student.address?.city}, ${student.address?.postalCode}`
+                                    : "Unknown location"}
                             </td>
                         </tr>
                     ))}
