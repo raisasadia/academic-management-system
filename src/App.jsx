@@ -1,10 +1,9 @@
-import Welcome from './Welcome';
+import Dashboard from './pages/Dashboard';
 
 function App() {
-
-  return (
-    <Welcome />
-  );
+    return (
+        <Dashboard />
+    );
 }
 
 export default App;

@@ -60,7 +60,7 @@ export default function Welcome(){
                 value={department}
                 className="dropdown-input"
                 onChange={(event) =>setDepartment(event.target.value)}>
-                    <option value="All">All departments</option>
+                    <option value="All">All Departments</option>
                     <option value="CSE">CSE</option>
                     <option value="EEE">EEE</option>
                     <option value="Pharmacy">Pharmacy</option>
