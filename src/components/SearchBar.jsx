@@ -14,8 +14,8 @@ export default function SearchBar({ studentData }) {
                         </tr>
                     </thead>
                     <tbody>
-                        {studentData.map((student, index) => (
-                            <tr key={index}>
+                        {studentData.map((student) => (
+                            <tr key={student.id}>
                                 <td>{student.name}</td>
                                 <td>{student.department}</td>
                                 <td>{student.cgpa}</td>
