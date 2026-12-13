@@ -14,8 +14,16 @@ const departmentBadge = {
 export default function StudentList() {
     const [selectedDepartment, setSelectedDepartment] = useState("All");
     const [search, setSearch] = useState("");
-
-    const filteredStudents = students.filter((student) => {
+    const [showForm, setShowForm] = useState(false);
+    const [studentData, setStudentData] = useState(students);
+    
+    const [newStudent, setNewStudent] = useState({
+        studentId: "",
+        name: "",
+        email: "",
+        department: "CSE"
+    });
+    const filteredStudents = studentData.filter((student) => {
         const searchableText = [
             student.studentId,
             student.name,
@@ -31,6 +39,26 @@ export default function StudentList() {
         return matchesSearch && matchesDepartment;
     });
 
+    const handleAddStudent = (event) => {
+        event.preventDefault();
+
+        const student = {
+            id: Date.now(),
+            ...newStudent
+        };
+
+        setStudentData([...studentData, student]);
+
+        setNewStudent({
+            studentId: "",
+            name: "",
+            email: "",
+            department: "CSE"
+        });
+
+        setShowForm(false);
+    };
+
     return (
         <AdminLayout>
 
@@ -39,12 +67,96 @@ export default function StudentList() {
                 subtitle="View, search and manage student records."
                 breadcrumb={["Home", "Students"]}
             >
-                <button className="btn-primary">
+                <button
+                    className="btn-primary"
+                    onClick={() => setShowForm(true)}
+                >
                     <Icon name="plus" className="h-4 w-4" />
                     Add Student
                 </button>
             </PageHeader>
+            {showForm && (
+                <form onSubmit={handleAddStudent}>
+                    <div className="card mb-6 p-5">
+                        <h2 className="mb-4 font-semibold">Add New Student</h2>
 
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+                            <div>
+                                <label>Student ID</label>
+                                <input
+                                    type="text"
+                                    className="field"
+                                    placeholder="e.g. 2024006"
+                                    value={newStudent.studentId}
+                                    onChange={(event) =>
+                                        setNewStudent({
+                                            ...newStudent,
+                                            studentId: event.target.value
+                                        })
+                                    }
+                                />
+                            </div>
+
+                            <div>
+                                <label>Student Name</label>
+                                <input
+                                    type="text"
+                                    className="field"
+                                    placeholder="Enter student name"
+                                    value={newStudent.name}
+                                    onChange={(event) =>
+                                        setNewStudent({
+                                            ...newStudent,
+                                            name: event.target.value
+                                        })
+                                    }
+                                />
+                            </div>
+
+                            <div>
+                                <label>Email</label>
+                                <input
+                                    type="email"
+                                    className="field"
+                                    placeholder="Enter email"
+                                    value={newStudent.email}
+                                    onChange={(event) =>
+                                        setNewStudent({
+                                            ...newStudent,
+                                            email: event.target.value
+                                        })
+                                    }
+                                />
+                            </div>
+
+                            <div>
+                                <label>Department</label>
+                                <select className="field">
+                                    <option value="CSE">CSE</option>
+                                    <option value="EEE">EEE</option>
+                                    <option value="ICE">ICE</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div className="mt-6 flex justify-end gap-3">
+                            <button
+                                type="button"
+                                onClick={() => setShowForm(false)}
+                                className="btn btn-secondary ml-2"
+                            >
+                                Cancel
+                            </button>
+
+                            <button type="submit" className="btn-primary">
+                                Add Student
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            )}
             <div className="card overflow-hidden">
 
                 {/* Toolbar */}
@@ -58,8 +170,13 @@ export default function StudentList() {
 
                     <select
                         className="field sm:w-48"
-                        value={selectedDepartment}
-                        onChange={(event) => setSelectedDepartment(event.target.value)}
+                        value={newStudent.department}
+                        onChange={(event) =>
+                            setNewStudent({
+                                ...newStudent,
+                                department: event.target.value
+                            })
+                        }
                     >
                         <option value="All">All Departments</option>
                         <option value="CSE">CSE</option>
@@ -77,6 +194,7 @@ export default function StudentList() {
                                 <th className="table-th">Name</th>
                                 <th className="table-th">Department</th>
                                 <th className="table-th">Email</th>
+                                <th className="table-th">Action</th>
                             </tr>
                         </thead>
 
@@ -98,12 +216,16 @@ export default function StudentList() {
                                         </span>
                                     </td>
                                     <td className="table-td text-muted">{student.email}</td>
+                                    <td className="table-td">
+                                        <button className="btn btn-primary">View</button>
+                                        <button className="btn btn-secondary ml-2">Edit</button>
+                                    </td>
                                 </tr>
                             ))}
 
                             {filteredStudents.length === 0 && (
                                 <tr>
-                                    <td colSpan={4} className="px-5 py-14 text-center">
+                                    <td colSpan={5} className="px-5 py-14 text-center">
                                         <p className="font-semibold">No students found</p>
                                         <p className="mt-1 text-sm text-muted">
                                             Try a different keyword or department.

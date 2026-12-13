@@ -39,7 +39,7 @@ export default function AdminLayout({ children }) {
 
             {/* Sidebar */}
             <aside
-                className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-sidebar px-4 py-5 transition-all duration-200 lg:translate-x-0 ${sidebarWidth} ${
+                className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-800 bg-sidebar px-4 py-5 transition-all duration-200 lg:translate-x-0 ${sidebarWidth} ${
                     collapsed ? "lg:px-3" : ""
                 } ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
             >
@@ -122,14 +122,13 @@ export default function AdminLayout({ children }) {
                         <Icon name="menu" />
                     </button>
 
-                    <SearchInput
-                        className="hidden max-w-sm flex-1 sm:block"
-                        placeholder="Search anything..."
-                        value={topSearch}
-                        onChange={setTopSearch}
-                    />
-
                     <div className="ml-auto flex items-center gap-3">
+                        <SearchInput
+                            className="hidden w-64 sm:block lg:w-72"
+                            placeholder="Search anything..."
+                            value={topSearch}
+                            onChange={setTopSearch}
+                        />
                         <button
                             className="relative rounded-lg p-2 text-muted hover:bg-canvas"
                             aria-label="Notifications"
