@@ -1,4 +1,4 @@
-
+import { NavLink } from 'react-router-dom';
 export default function AdminLayout({ children }) {
     return (
         <div className="min-h-screen bg-gray-100">
@@ -21,10 +21,16 @@ export default function AdminLayout({ children }) {
 
                     <nav>
                         <ul className="space-y-3">
-                            <li className="rounded bg-slate-700 p-2">
-                                Dashboard
+                            <li>
+                                <NavLink to="/" className="block rounded p-2">
+                                    Dashboard
+                                </NavLink>
                             </li>
-                            <li className="p-2">Students</li>
+                            <li>
+                                <NavLink to="/students" className="block rounded p-2">
+                                    Students
+                                </NavLink>
+                            </li>
                             <li className="p-2">Teachers</li>
                             <li className="p-2">Courses</li>
                         </ul>
