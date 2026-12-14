@@ -18,7 +18,7 @@ const students = [
         id: 3,
         studentId: "2024003",
         name: "Tanvir Hasan",
-        department: "CSE",
+        department: "Pharmacy",
         email: "tanvir@example.com"
     },
     {
@@ -31,9 +31,9 @@ const students = [
     {
         id: 5,
         studentId: "2024005",
-        name: "Rakib Hossain",
-        department: "EEE",
-        email: "rakib@example.com"
+        name: "Jahid Hossain",
+        department: "CSE",
+        email: "jahid@example.com"
     }
 ];
 
