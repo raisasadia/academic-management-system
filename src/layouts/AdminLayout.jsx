@@ -49,7 +49,7 @@ export default function AdminLayout({ children }) {
                             AMS
                         </div>
                         <div className={`leading-tight ${labelClass}`}>
-                            <p className="text-sm font-semibold text-white">Academic Management System</p>
+                            <p className="text-sm font-semibold text-white">Academic System</p>
                             <p className="text-xs text-slate-400">Admin Panel</p>
                         </div>
                     </div>
