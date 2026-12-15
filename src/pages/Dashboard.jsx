@@ -30,7 +30,10 @@ export default function Dashboard() {
             <PageHeader
                 title="Admin Dashboard"
                 subtitle="A quick overview of the university today."
-                breadcrumb={["Home", "Dashboard"]}
+                breadcrumb={[
+                    { label: 'Home', path: '/' },
+                    { label: 'Dashboard' }
+                ]}
             />
 
             {/* Stat cards */}

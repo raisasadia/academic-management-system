@@ -44,7 +44,10 @@ export default function StudentList() {
             <PageHeader
                 title="Student Management"
                 subtitle="View, search and manage student records."
-                breadcrumb={["Home", "Students"]}
+                breadcrumb={[
+                    { label: 'Home', path: '/' },
+                    { label: 'Students'}
+                ]}
             >
                 <Link to="/students/create" className="btn-primary">
                     <Icon name="plus" className="h-4 w-4" />

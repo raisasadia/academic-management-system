@@ -109,7 +109,11 @@ export default function StudentCreate() {
             <PageHeader
                 title="Add New Student"
                 subtitle="Register a new student in the academic management system."
-                breadcrumb={['Home', 'Students', 'Add Student']}
+                breadcrumb={[
+                    { label: 'Home', path: '/' },
+                    { label: 'Students', path: '/students' },
+                    { label: 'Add Student' }
+                ]}
             />
 
             <form onSubmit={handleSubmit} className="space-y-6">
