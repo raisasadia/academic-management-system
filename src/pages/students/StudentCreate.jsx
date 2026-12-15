@@ -42,6 +42,15 @@ export default function StudentCreate() {
     const [student, setStudent] = useState({
         studentId: '',
 
+
+        // Academic Information
+        department: '',
+        program: 'BSc',
+        admissionDate: '',
+        academicSession: '',
+        semester: '',
+        status: 'Active',
+
         // Personal Information
         fullName: '',
         dateOfBirth: '',
@@ -51,16 +60,9 @@ export default function StudentCreate() {
 
         // Contact Information
         phone: '',
-        email: '',
-        alternativeEmail: '',
-
-        // Academic Information
-        department: '',
-        program: 'BSc',
-        admissionDate: '',
-        academicSession: '',
-        semester: '',
-        status: 'Active',
+        personalEmail: '',
+        edu_email_status: '',
+        eduEmail: '',
 
         // Parent and Guardian Information
         fatherName: '',
@@ -71,7 +73,20 @@ export default function StudentCreate() {
         guardianEmail: '',
 
         // Address Information
+        presentCountry: 'Bangladesh',
+        presentDivision: '',
+        presentDistrict: '',
+        presentThana: '',
+        presentPostcode: '',
+        presentStateProvince: '',
         presentAddress: '',
+
+        permanentCountry: 'Bangladesh',
+        permanentDivision: '',
+        permanentDistrict: '',
+        permanentThana: '',
+        permanentPostcode: '',
+        permanentStateProvince: '',
         permanentAddress: '',
     });
 
@@ -102,6 +117,37 @@ export default function StudentCreate() {
         console.log('New student information:', student);
 
         navigate('/students');
+    };
+
+    const handleCountryChange = (event) => {
+        const { name, value } = event.target;
+
+        const prefix = name.replace('Country', '');
+
+        setStudent((prev) => ({
+            ...prev,
+            [name]: value,
+
+            [`${prefix}Division`]: '',
+            [`${prefix}District`]: '',
+            [`${prefix}Thana`]: '',
+            [`${prefix}Postcode`]: '',
+            [`${prefix}StateProvince`]: '',
+        }));
+    };
+
+    const handleSameAsPresent = () => {
+        setStudent((prev) => ({
+            ...prev,
+
+            permanentCountry: prev.presentCountry,
+            permanentDivision: prev.presentDivision,
+            permanentDistrict: prev.presentDistrict,
+            permanentThana: prev.presentThana,
+            permanentPostcode: prev.presentPostcode,
+            permanentStateProvince: prev.presentStateProvince,
+            permanentAddress: prev.presentAddress,
+        }));
     };
 
     return (
@@ -173,15 +219,27 @@ export default function StudentCreate() {
                                 Academic Session *
                             </label>
 
-                            <input
-                                type="text"
+                            <select
                                 name="academicSession"
                                 value={student.academicSession}
                                 onChange={handleChange}
                                 className="field"
-                                placeholder="2025-2026"
                                 required
-                            />
+                            >
+                                <option value="">Select Academic Session</option>
+                                <option value="2023-2024">
+                                    2023-2024
+                                </option>
+                                <option value="2024-2025">
+                                    2024-2025
+                                </option>
+                                <option value="2025-2026">
+                                    2025-2026
+                                </option>
+                                <option value="2026-2027">
+                                    2026-2027
+                                </option>
+                            </select>
                         </div>
 
                         {/* Automatically Generated Student ID */}
@@ -434,33 +492,56 @@ export default function StudentCreate() {
 
                         <div>
                             <label className="mb-1 block text-sm font-medium">
-                                University Email *
+                                Personal Email *
                             </label>
 
                             <input
                                 type="email"
-                                name="email"
-                                value={student.email}
+                                name="personalEmail"
+                                value={student.personalEmail}
                                 onChange={handleChange}
                                 className="field"
-                                placeholder="student@university.edu"
                                 required
                             />
                         </div>
 
+                        {/* Educational Email Status */}
                         <div>
                             <label className="mb-1 block text-sm font-medium">
-                                Alternative Email
+                                Educational Email Status
+                            </label>
+
+                            <select
+                                name="edu_email_status"
+                                value={student.edu_email_status}
+                                onChange={handleChange}
+                                className="field"
+                            >
+                                <option value="not_requested">Not Requested</option>
+                                <option value="Pending">Pending</option>
+                                <option value="assigned">Assigned</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="mb-1 block text-sm font-medium">
+                                University Email
                             </label>
 
                             <input
                                 type="email"
-                                name="alternativeEmail"
-                                value={student.alternativeEmail}
+                                name="eduEmail"
+                                value={student.eduEmail}
+                                readOnly
                                 onChange={handleChange}
-                                className="field"
-                                placeholder="Personal email"
+                                className="field cursor-not-allowed bg-gray-100"
                             />
+                            
+
+                            <p className="mt-1 text-xs text-muted">
+                                Educational email will be provided after admission and administrative approval.
+                            </p>
                         </div>
 
                     </div>
@@ -600,34 +681,270 @@ export default function StudentCreate() {
                         </div>
                     </div>
 
-                    <div className="grid gap-5 sm:grid-cols-2">
+                    <div className="grid gap-6 lg:grid-cols-2">
 
-                        <div>
-                            <label className="mb-1 block text-sm font-medium">
-                                Present Address *
-                            </label>
+                        {/* Present Address */}
+                        <div className="space-y-4">
+                            <h3 className="font-semibold text-ink">
+                                Present Address
+                            </h3>
 
-                            <textarea
-                                name="presentAddress"
-                                value={student.presentAddress}
-                                onChange={handleChange}
-                                className="field min-h-24"
-                                required
-                            />
+                            {/* Country */}
+                            <div>
+                                <label className="mb-1 block text-sm font-medium">
+                                    Country *
+                                </label>
+
+                                <select
+                                    name="presentCountry"
+                                    value={student.presentCountry}
+                                    onChange={handleCountryChange}
+                                    className="field"
+                                    required
+                                >
+                                    <option value="Bangladesh">Bangladesh</option>
+                                    <option value="India">India</option>
+                                    <option value="United States">United States</option>
+                                    <option value="United Kingdom">United Kingdom</option>
+                                    <option value="Canada">Canada</option>
+                                    <option value="Australia">Australia</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            {student.presentCountry === 'Bangladesh' ? (
+                                <>
+                                    <div>
+                                        <label className="mb-1 block text-sm font-medium">
+                                            Division *
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="presentDivision"
+                                            value={student.presentDivision}
+                                            onChange={handleChange}
+                                            className="field"
+                                            placeholder="Enter division"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="mb-1 block text-sm font-medium">
+                                            District *
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="presentDistrict"
+                                            value={student.presentDistrict}
+                                            onChange={handleChange}
+                                            className="field"
+                                            placeholder="Enter district"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="mb-1 block text-sm font-medium">
+                                            Thana / Upazila *
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="presentThana"
+                                            value={student.presentThana}
+                                            onChange={handleChange}
+                                            className="field"
+                                            placeholder="Enter thana or upazila"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="mb-1 block text-sm font-medium">
+                                            Postcode *
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="presentPostcode"
+                                            value={student.presentPostcode}
+                                            onChange={handleChange}
+                                            className="field"
+                                            placeholder="Enter postcode"
+                                            required
+                                        />
+                                    </div>
+                                </>
+                            ) : (
+                                <div>
+                                    <label className="mb-1 block text-sm font-medium">
+                                        State / Province *
+                                    </label>
+                                    <input
+                                        type="text"
+                                        name="presentStateProvince"
+                                        value={student.presentStateProvince}
+                                        onChange={handleChange}
+                                        className="field"
+                                        placeholder="Enter state or province"
+                                        required
+                                    />
+                                </div>
+                            )}
+
+                            {/* Full Address */}
+                            <div>
+                                <label className="mb-1 block text-sm font-medium">
+                                    Full Address *
+                                </label>
+                                <textarea
+                                    name="presentAddress"
+                                    value={student.presentAddress}
+                                    onChange={handleChange}
+                                    className="field min-h-24"
+                                    placeholder="House, road, area, village etc."
+                                    required
+                                />
+                            </div>
                         </div>
 
-                        <div>
-                            <label className="mb-1 block text-sm font-medium">
-                                Permanent Address *
-                            </label>
+                        {/* Permanent Address */}
+                        <div className="space-y-4">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <h3 className="font-semibold text-ink">
+                                    Permanent Address
+                                </h3>
 
-                            <textarea
-                                name="permanentAddress"
-                                value={student.permanentAddress}
-                                onChange={handleChange}
-                                className="field min-h-24"
-                                required
-                            />
+                                <label className="flex items-center gap-2 text-sm font-medium text-brand-600 cursor-pointer">
+                                    <input
+                                        type="checkbox"
+                                        onChange={(e) => {
+                                            if (e.target.checked) {
+                                                handleSameAsPresent();
+                                            }
+                                        }}
+                                        className="h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500"
+                                    />
+
+                                    Same as Present Address
+                                </label>
+                            </div>
+
+                            {/* Country */}
+                            <div>
+                                <label className="mb-1 block text-sm font-medium">
+                                    Country *
+                                </label>
+
+                                <select
+                                    name="permanentCountry"
+                                    value={student.permanentCountry}
+                                    onChange={handleCountryChange}
+                                    className="field"
+                                    required
+                                >
+                                    <option value="Bangladesh">Bangladesh</option>
+                                    <option value="India">India</option>
+                                    <option value="United States">United States</option>
+                                    <option value="United Kingdom">United Kingdom</option>
+                                    <option value="Canada">Canada</option>
+                                    <option value="Australia">Australia</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            {student.permanentCountry === 'Bangladesh' ? (
+                                <>
+                                    <div>
+                                        <label className="mb-1 block text-sm font-medium">
+                                            Division *
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="permanentDivision"
+                                            value={student.permanentDivision}
+                                            onChange={handleChange}
+                                            className="field"
+                                            placeholder="Enter division"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="mb-1 block text-sm font-medium">
+                                            District *
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="permanentDistrict"
+                                            value={student.permanentDistrict}
+                                            onChange={handleChange}
+                                            className="field"
+                                            placeholder="Enter district"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="mb-1 block text-sm font-medium">
+                                            Thana / Upazila *
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="permanentThana"
+                                            value={student.permanentThana}
+                                            onChange={handleChange}
+                                            className="field"
+                                            placeholder="Enter thana or upazila"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="mb-1 block text-sm font-medium">
+                                            Postcode *
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="permanentPostcode"
+                                            value={student.permanentPostcode}
+                                            onChange={handleChange}
+                                            className="field"
+                                            placeholder="Enter postcode"
+                                            required
+                                        />
+                                    </div>
+                                </>
+                            ) : (
+                                <div>
+                                    <label className="mb-1 block text-sm font-medium">
+                                        State / Province *
+                                    </label>
+                                    <input
+                                        type="text"
+                                        name="permanentStateProvince"
+                                        value={student.permanentStateProvince}
+                                        onChange={handleChange}
+                                        className="field"
+                                        placeholder="Enter state or province"
+                                        required
+                                    />
+                                </div>
+                            )}
+
+                            {/* Full Address */}
+                            <div>
+                                <label className="mb-1 block text-sm font-medium">
+                                    Full Address *
+                                </label>
+                                <textarea
+                                    name="permanentAddress"
+                                    value={student.permanentAddress}
+                                    onChange={handleChange}
+                                    className="field min-h-24"
+                                    placeholder="House, road, area, village etc."
+                                    required
+                                />
+                            </div>
                         </div>
 
                     </div>
