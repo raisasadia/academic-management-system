@@ -2,39 +2,39 @@
 const students = [
     {
         id: 1,
-        studentId: "2024001",
+        studentId: "CSE24001",
         name: "Ayesha Rahman",
         department: "CSE",
-        email: "ayesha@example.com"
+        email: "ayesha@example.com",
     },
     {
         id: 2,
-        studentId: "2024002",
+        studentId: "EEE24001",
         name: "Nusrat Jahan",
         department: "EEE",
-        email: "nusrat@example.com"
+        email: "nusrat@example.com",
     },
     {
         id: 3,
-        studentId: "2024003",
+        studentId: "PHR24002",
         name: "Tanvir Hasan",
         department: "Pharmacy",
-        email: "tanvir@example.com"
+        email: "tanvir@example.com",
     },
     {
         id: 4,
-        studentId: "2024004",
+        studentId: "ICE24001",
         name: "Sadia Islam",
         department: "ICE",
-        email: "sadia@example.com"
+        email: "sadia@example.com",
     },
     {
         id: 5,
-        studentId: "2024005",
+        studentId: "CSE24002",
         name: "Jahid Hossain",
         department: "CSE",
-        email: "jahid@example.com"
-    }
+        email: "jahid@example.com",
+    },
 ];
 
 export default students;
