@@ -148,13 +148,6 @@ export default function StudentList() {
                                             View
                                         </Link>
 
-                                        <Link
-                                            to={`/students/${student.id}/edit`}
-                                            className="btn btn-secondary ml-2"
-                                        >
-                                            Edit
-                                        </Link>
-
                                     </td>
 
                                 </tr>
