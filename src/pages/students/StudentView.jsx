@@ -2,17 +2,13 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import AdminLayout from '../../layouts/AdminLayout';
 import PageHeader from '../../components/PageHeader';
+import FormSection from '../../components/FormSection';
 import Icon from '../../components/Icon';
+import StudentNotFound from './StudentNotFound';
 import students from '../../data/students';
+import { departments } from '../../data/studentOptions';
 
-const departmentNames = {
-    CSE: 'Computer Science & Engineering',
-    EEE: 'Electrical & Electronic Engineering',
-    ICE: 'Information & Communication Engineering',
-    PHR: 'Pharmacy',
-    Pharmacy: 'Pharmacy',
-};
-
+// Each section: [fieldName, label]
 const sections = [
     {
         title: 'Academic Information',
@@ -47,7 +43,7 @@ const sections = [
         fields: [
             ['phone', 'Phone Number'],
             ['personalEmail', 'Personal Email'],
-            ['edu_email_status', 'University Email Status'],
+            ['eduEmailStatus', 'University Email Status'],
             ['eduEmail', 'University Email'],
         ],
     },
@@ -94,84 +90,15 @@ const sections = [
     },
 ];
 
-function getStudentDetails(selectedStudent) {
-    return {
-        studentId: selectedStudent.studentId || '',
-        department: selectedStudent.department || '',
-        program: '',
-        admissionDate: '',
-        academicSession: '',
-        semester: '',
-        status: '',
-        fullName: selectedStudent.name || '',
-        dateOfBirth: '',
-        gender: '',
-        bloodGroup: '',
-        nationality: '',
-        phone: '',
-        personalEmail: selectedStudent.email || '',
-        edu_email_status: '',
-        eduEmail: '',
-        fatherName: '',
-        motherName: '',
-        guardianName: '',
-        guardianRelation: '',
-        guardianPhone: '',
-        guardianEmail: '',
-        presentCountry: '',
-        presentDivision: '',
-        presentDistrict: '',
-        presentThana: '',
-        presentPostcode: '',
-        presentStateProvince: '',
-        presentAddress: '',
-        permanentCountry: '',
-        permanentDivision: '',
-        permanentDistrict: '',
-        permanentThana: '',
-        permanentPostcode: '',
-        permanentStateProvince: '',
-        permanentAddress: '',
-    };
-}
-
 export default function StudentView() {
     const { id } = useParams();
     const navigate = useNavigate();
 
-    const selectedStudent = students.find(
-        (item) => item.id === Number(id)
-    );
+    const student = students.find((item) => item.id === Number(id));
 
-    if (!selectedStudent) {
-        return (
-            <AdminLayout>
-                <PageHeader
-                    title="Student Not Found"
-                    subtitle="The requested student record could not be found."
-                    breadcrumb={[
-                        { label: 'Home', path: '/' },
-                        { label: 'Students', path: '/students' },
-                        { label: 'Student Not Found' },
-                    ]}
-                />
-                <div className="card p-6">
-                    <p className="text-sm text-muted">
-                        No student was found with this ID.
-                    </p>
-                    <button
-                        type="button"
-                        onClick={() => navigate('/students')}
-                        className="btn-secondary mt-4"
-                    >
-                        Close
-                    </button>
-                </div>
-            </AdminLayout>
-        );
+    if (!student) {
+        return <StudentNotFound />;
     }
-
-    const student = getStudentDetails(selectedStudent);
 
     return (
         <AdminLayout>
@@ -187,28 +114,18 @@ export default function StudentView() {
 
             <div className="space-y-6">
                 {sections.map((section) => (
-                    <section className="card p-6" key={section.title}>
-                        <div className="mb-5 flex items-center gap-3">
-                            <Icon
-                                name={section.icon}
-                                className="h-5 w-5 text-brand-600"
-                            />
-                            <div>
-                                <h2 className="text-lg font-semibold">
-                                    {section.title}
-                                </h2>
-                                <p className="text-sm text-muted">
-                                    {section.description}
-                                </p>
-                            </div>
-                        </div>
-
+                    <FormSection
+                        key={section.title}
+                        icon={section.icon}
+                        title={section.title}
+                        description={section.description}
+                    >
                         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                             {section.fields.map(([key, label]) => {
                                 let value = student[key];
 
                                 if (key === 'department') {
-                                    value = departmentNames[value] || value;
+                                    value = departments.find((item) => item.value === value)?.label ?? value;
                                 }
 
                                 return (
@@ -216,14 +133,14 @@ export default function StudentView() {
                                         <p className="mb-1 text-sm font-medium text-muted">
                                             {label}
                                         </p>
-                                        <div className="min-h-11 rounded-lg border border-line bg-gray-50 px-3 py-2.5 text-sm text-gray-800">
+                                        <div className="min-h-11 rounded-lg border border-line bg-canvas px-3 py-2.5 text-sm text-ink">
                                             {value || '—'}
                                         </div>
                                     </div>
                                 );
                             })}
                         </div>
-                    </section>
+                    </FormSection>
                 ))}
 
                 <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
@@ -234,9 +151,10 @@ export default function StudentView() {
                     >
                         Close
                     </button>
+
                     <button
                         type="button"
-                        onClick={() => navigate(`/students/${selectedStudent.id}/edit`)}
+                        onClick={() => navigate(`/students/${student.id}/edit`)}
                         className="btn-primary"
                     >
                         <Icon name="edit" className="h-4 w-4" />
