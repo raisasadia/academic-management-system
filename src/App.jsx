@@ -6,6 +6,7 @@ import StudentList from './pages/students/StudentList';
 import StudentCreate from './pages/students/StudentCreate';
 import StudentEdit from './pages/students/StudentEdit';
 import StudentView from './pages/students/StudentView';
+import TeacherList from './pages/teachers/TeacherList';
 
 function App() {
     return (
@@ -16,6 +17,8 @@ function App() {
             <Route path="/students/create" element={<StudentCreate />} />
             <Route path="/students/:id/edit" element={<StudentEdit />} />
             <Route path="/students/:id" element={<StudentView />} />
+
+            <Route path="/teachers" element={<TeacherList />} />
 
             {/* Any other URL */}
             <Route path="*" element={<NotFound />} />
