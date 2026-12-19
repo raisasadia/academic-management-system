@@ -60,12 +60,12 @@ export default function Dashboard() {
 
                     <div className="mt-6 flex h-48 items-end gap-3 sm:gap-6">
                         {weeklyAttendance.map((item) => (
-                            <div key={item.day} className="flex flex-1 flex-col items-center gap-2">
+                            <div key={item.day} className="flex h-full flex-1 flex-col items-center gap-2">
                                 <span className="text-xs font-semibold text-muted">{item.percent}%</span>
-                                <div className="flex h-full w-full items-end rounded-lg bg-brand-50">
+                                <div className="flex w-full flex-1 items-end rounded-lg">
                                     <div
                                         className="w-full rounded-lg bg-brand-600"
-                                        style={{ height: `${item.percent}%` }}
+                                        style={{ width: '75%', height: `${item.percent}%` }}
                                     />
                                 </div>
                                 <span className="text-xs font-medium">{item.day}</span>

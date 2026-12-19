@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -7,11 +6,13 @@ import PageHeader from '../../components/PageHeader';
 import Icon from '../../components/Icon';
 import SearchInput from '../../components/SearchInput';
 import students from '../../data/students';
+import { departments } from '../../data/studentOptions';
 
 const departmentBadge = {
     CSE: "badge-cse",
     EEE: "badge-eee",
     ICE: "badge-ice",
+    PHR: "badge-phr",
 };
 
 export default function StudentList() {
@@ -22,8 +23,8 @@ export default function StudentList() {
     const filteredStudents = students.filter((student) => {
         const searchableText = [
             student.studentId,
-            student.name,
-            student.email,
+            student.fullName,
+            student.personalEmail,
             student.department
         ].join(" ").toLowerCase();
 
@@ -46,7 +47,7 @@ export default function StudentList() {
                 subtitle="View, search and manage student records."
                 breadcrumb={[
                     { label: 'Home', path: '/' },
-                    { label: 'Students'}
+                    { label: 'Students' }
                 ]}
             >
                 <Link to="/students/create" className="btn-primary">
@@ -70,14 +71,14 @@ export default function StudentList() {
                     <select
                         className="field sm:w-48"
                         value={selectedDepartment}
-                        onChange={(event) =>
-                            setSelectedDepartment(event.target.value)
-                        }
+                        onChange={(event) => setSelectedDepartment(event.target.value)}
                     >
                         <option value="All">All Departments</option>
-                        <option value="CSE">CSE</option>
-                        <option value="EEE">EEE</option>
-                        <option value="ICE">ICE</option>
+                        {departments.map((department) => (
+                            <option key={department.value} value={department.value}>
+                                {department.value}
+                            </option>
+                        ))}
                     </select>
 
                 </div>
@@ -100,27 +101,23 @@ export default function StudentList() {
                         <tbody className="divide-y divide-line">
 
                             {filteredStudents.map((student) => (
-
                                 <tr
                                     key={student.id}
                                     className="transition hover:bg-brand-50/50"
                                 >
-
                                     <td className="table-td font-mono text-muted">
                                         {student.studentId}
                                     </td>
 
                                     <td className="table-td">
                                         <div className="flex items-center gap-3">
-
                                             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-700">
-                                                {student.name.charAt(0)}
+                                                {student.fullName.charAt(0)}
                                             </div>
 
                                             <span className="font-semibold">
-                                                {student.name}
+                                                {student.fullName}
                                             </span>
-
                                         </div>
                                     </td>
 
@@ -136,33 +133,24 @@ export default function StudentList() {
                                     </td>
 
                                     <td className="table-td text-muted">
-                                        {student.email}
+                                        {student.personalEmail}
                                     </td>
 
                                     <td className="table-td">
-
                                         <Link
                                             to={`/students/${student.id}`}
-                                            className="btn btn-primary"
+                                            className="btn-primary"
                                         >
                                             View
                                         </Link>
-
                                     </td>
-
                                 </tr>
-
                             ))}
 
                             {filteredStudents.length === 0 && (
                                 <tr>
-                                    <td
-                                        colSpan={5}
-                                        className="px-5 py-14 text-center"
-                                    >
-                                        <p className="font-semibold">
-                                            No students found
-                                        </p>
+                                    <td colSpan={5} className="px-5 py-14 text-center">
+                                        <p className="font-semibold">No students found</p>
 
                                         <p className="mt-1 text-sm text-muted">
                                             Try a different keyword or department.
@@ -170,23 +158,16 @@ export default function StudentList() {
                                     </td>
                                 </tr>
                             )}
-
                         </tbody>
-
                     </table>
-
                 </div>
 
                 {/* Footer */}
                 <div className="border-t border-line px-5 py-3 text-sm text-muted">
                     Showing{" "}
-                    <span className="font-semibold text-ink">
-                        {filteredStudents.length}
-                    </span>{" "}
+                    <span className="font-semibold text-ink">{filteredStudents.length}</span>{" "}
                     of{" "}
-                    <span className="font-semibold text-ink">
-                        {students.length}
-                    </span>{" "}
+                    <span className="font-semibold text-ink">{students.length}</span>{" "}
                     students
                 </div>
 

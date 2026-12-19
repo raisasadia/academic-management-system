@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 
 import Dashboard from './pages/Dashboard';
+import NotFound from './pages/NotFound';
 import StudentList from './pages/students/StudentList';
 import StudentCreate from './pages/students/StudentCreate';
 import StudentEdit from './pages/students/StudentEdit';
@@ -15,6 +16,9 @@ function App() {
             <Route path="/students/create" element={<StudentCreate />} />
             <Route path="/students/:id/edit" element={<StudentEdit />} />
             <Route path="/students/:id" element={<StudentView />} />
+
+            {/* Any other URL */}
+            <Route path="*" element={<NotFound />} />
         </Routes>
     );
 }
