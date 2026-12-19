@@ -7,7 +7,7 @@ import SearchInput from '../components/SearchInput';
 const navItems = [
     { label: "Dashboard", icon: "home", to: "/" },
     { label: "Students", icon: "student", to: "/students" },
-    { label: "Teachers", icon: "users" },
+    { label: "Teachers", icon: "users", to: "/teachers" },
     { label: "Courses", icon: "book" },
     { label: "Departments", icon: "building" },
     { label: "Attendance", icon: "attendance" },
