@@ -22,10 +22,9 @@ export default function TeacherList() {
     // Search and department filtering
     const filteredTeachers = teachers.filter((teacher) => {
         const searchableText = [
-            teacher.teacherId,
             teacher.fullName,
-            teacher.designation,
             teacher.personalEmail,
+            teacher.designation,
             teacher.department
         ].join(" ").toLowerCase();
 
@@ -129,7 +128,7 @@ export default function TeacherList() {
                                         </span>
                                     </td>
 
-                                    <td className="table-td text-muted">
+                                    <td className="table-td">
                                         {teacher.designation}
                                     </td>
 
