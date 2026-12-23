@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
 import Icon from '../components/Icon';
 import SearchInput from '../components/SearchInput';
 
 // `to` = page exists. No `to` = planned screen from the SRS (shown as "Soon").
 const navItems = [
-    { label: "Dashboard", icon: "home", to: "/" },
-    { label: "Students", icon: "student", to: "/students" },
-    { label: "Teachers", icon: "users", to: "/teachers" },
+    { label: "Dashboard", icon: "home", to: "/admin" },
+    { label: "Students", icon: "student", to: "/admin/students" },
+    { label: "Teachers", icon: "users", to: "/admin/teachers" },
     { label: "Courses", icon: "book" },
     { label: "Departments", icon: "building" },
     { label: "Attendance", icon: "attendance" },
@@ -15,7 +15,7 @@ const navItems = [
     { label: "Notices", icon: "notice" },
 ];
 
-export default function AdminLayout({ children }) {
+export default function AdminLayout() {
     const [sidebarOpen, setSidebarOpen] = useState(false);   // mobile drawer
     const [collapsed, setCollapsed] = useState(false);       // desktop icon-only mode
     const [topSearch, setTopSearch] = useState("");
@@ -68,7 +68,7 @@ export default function AdminLayout({ children }) {
                             <NavLink
                                 key={item.label}
                                 to={item.to}
-                                end={item.to === "/"}
+                                end={item.to === "/admin"}
                                 title={collapsed ? item.label : undefined}
                                 onClick={() => setSidebarOpen(false)}
                                 className={({ isActive }) =>
@@ -151,7 +151,7 @@ export default function AdminLayout({ children }) {
 
                 {/* Main content */}
                 <main className="p-4 sm:p-6">
-                    {children}
+                    <Outlet />
                 </main>
             </div>
         </div>

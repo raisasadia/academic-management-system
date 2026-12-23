@@ -270,7 +270,7 @@ export default function TeacherForm({ mode, initialValues = emptyTeacher, onSubm
             <div className="flex flex-wrap justify-end gap-3">
                 <button
                     type="button"
-                    onClick={() => navigate('/teachers')}
+                    onClick={() => navigate('/admin/teachers')}
                     className="btn-secondary"
                 >
                     Cancel

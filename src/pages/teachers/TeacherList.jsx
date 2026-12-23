@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import AdminLayout from '../../layouts/AdminLayout';
 import PageHeader from '../../components/PageHeader';
 import Icon from '../../components/Icon';
 import SearchInput from '../../components/SearchInput';
@@ -40,17 +39,17 @@ export default function TeacherList() {
     });
 
     return (
-        <AdminLayout>
+        <>
 
             <PageHeader
                 title="Teacher Management"
                 subtitle="View, search and manage teacher records."
                 breadcrumb={[
-                    { label: 'Home', path: '/' },
+                    { label: 'Home', path: '/admin' },
                     { label: 'Teachers' }
                 ]}
             >
-                <Link to="/teachers/create" className="btn-primary">
+                <Link to="/admin/teachers/create" className="btn-primary">
                     <Icon name="plus" className="h-4 w-4" />
                     Add Teacher
                 </Link>
@@ -138,7 +137,7 @@ export default function TeacherList() {
 
                                     <td className="table-td">
                                         <Link
-                                            to={`/teachers/${teacher.id}`}
+                                            to={`/admin/teachers/${teacher.id}`}
                                             className="btn-primary"
                                         >
                                             View
@@ -173,6 +172,6 @@ export default function TeacherList() {
 
             </div>
 
-        </AdminLayout>
+        </>
     );
 }

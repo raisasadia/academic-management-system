@@ -1,17 +1,16 @@
 import { Link } from 'react-router-dom';
 
-import AdminLayout from '../layouts/AdminLayout';
 import PageHeader from '../components/PageHeader';
 
 // Shown for any URL that does not match a route
 export default function NotFound() {
     return (
-        <AdminLayout>
+        <>
             <PageHeader
                 title="Page Not Found"
                 subtitle="The page you are looking for does not exist."
                 breadcrumb={[
-                    { label: 'Home', path: '/' },
+                    { label: 'Home', path: '/admin' },
                     { label: 'Page Not Found' },
                 ]}
             />
@@ -21,10 +20,10 @@ export default function NotFound() {
                     Check the address, or go back to the dashboard.
                 </p>
 
-                <Link to="/" className="btn-primary mt-4">
+                <Link to="/admin" className="btn-primary mt-4">
                     Back to Dashboard
                 </Link>
             </div>
-        </AdminLayout>
+        </>
     );
 }

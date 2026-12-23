@@ -1,4 +1,3 @@
-import AdminLayout from '../layouts/AdminLayout';
 import PageHeader from '../components/PageHeader';
 import Icon from '../components/Icon';
 
@@ -25,13 +24,13 @@ const recentNotices = [
 
 export default function Dashboard() {
     return (
-        <AdminLayout>
+        <>
 
             <PageHeader
                 title="Admin Dashboard"
                 subtitle="A quick overview of the university today."
                 breadcrumb={[
-                    { label: 'Home', path: '/' },
+                    { label: 'Home', path: '/admin' },
                     { label: 'Dashboard' }
                 ]}
             />
@@ -91,6 +90,6 @@ export default function Dashboard() {
 
             </div>
 
-        </AdminLayout>
+        </>
     );
 }

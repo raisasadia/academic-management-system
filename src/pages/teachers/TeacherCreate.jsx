@@ -1,6 +1,5 @@
 import { useNavigate } from 'react-router-dom';
 
-import AdminLayout from '../../layouts/AdminLayout';
 import PageHeader from '../../components/PageHeader';
 import TeacherForm from './TeacherForm';
 
@@ -11,22 +10,22 @@ export default function TeacherCreate() {
         // TODO: send to the backend. For now just log it.
         console.log('New teacher information:', newTeacher);
 
-        navigate('/teachers');
+        navigate('/admin/teachers');
     };
 
     return (
-        <AdminLayout>
+        <>
             <PageHeader
                 title="Add New Teacher"
                 subtitle="Register a new teacher in the academic management system."
                 breadcrumb={[
-                    { label: 'Home', path: '/' },
-                    { label: 'Teachers', path: '/teachers' },
+                    { label: 'Home', path: '/admin' },
+                    { label: 'Teachers', path: '/admin/teachers' },
                     { label: 'Add Teacher' }
                 ]}
             />
 
             <TeacherForm mode="create" onSubmit={handleSubmit} />
-        </AdminLayout>
+        </>
     );
 }

@@ -1,6 +1,5 @@
 import { useNavigate, useParams } from 'react-router-dom';
 
-import AdminLayout from '../../layouts/AdminLayout';
 import PageHeader from '../../components/PageHeader';
 import StudentForm from './StudentForm';
 import StudentNotFound from './StudentNotFound';
@@ -20,17 +19,17 @@ export default function StudentEdit() {
         // TODO: send to the backend. For now just log it.
         console.log('Updated student information:', updatedStudent);
 
-        navigate('/students');
+        navigate('/admin/students');
     };
 
     return (
-        <AdminLayout>
+        <>
             <PageHeader
                 title="Edit Student"
                 subtitle="Update the information of an existing student in the academic management system."
                 breadcrumb={[
-                    { label: 'Home', path: '/' },
-                    { label: 'Students', path: '/students' },
+                    { label: 'Home', path: '/admin' },
+                    { label: 'Students', path: '/admin/students' },
                     { label: 'Edit Student' }
                 ]}
             />
@@ -42,6 +41,6 @@ export default function StudentEdit() {
                 initialValues={selectedStudent}
                 onSubmit={handleSubmit}
             />
-        </AdminLayout>
+        </>
     );
 }
