@@ -1,6 +1,5 @@
 import { useNavigate, useParams } from 'react-router-dom';
 
-import AdminLayout from '../../layouts/AdminLayout';
 import PageHeader from '../../components/PageHeader';
 import FormSection from '../../components/FormSection';
 import Icon from '../../components/Icon';
@@ -101,13 +100,13 @@ export default function StudentView() {
     }
 
     return (
-        <AdminLayout>
+        <>
             <PageHeader
                 title="Student Details"
                 subtitle="View the complete information of the selected student."
                 breadcrumb={[
-                    { label: 'Home', path: '/' },
-                    { label: 'Students', path: '/students' },
+                    { label: 'Home', path: '/admin' },
+                    { label: 'Students', path: '/admin/students' },
                     { label: 'View Student' },
                 ]}
             />
@@ -146,7 +145,7 @@ export default function StudentView() {
                 <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
                     <button
                         type="button"
-                        onClick={() => navigate('/students')}
+                        onClick={() => navigate('/admin/students')}
                         className="btn-secondary"
                     >
                         Close
@@ -154,7 +153,7 @@ export default function StudentView() {
 
                     <button
                         type="button"
-                        onClick={() => navigate(`/students/${student.id}/edit`)}
+                        onClick={() => navigate(`/admin/students/${student.id}/edit`)}
                         className="btn-primary"
                     >
                         <Icon name="edit" className="h-4 w-4" />
@@ -162,6 +161,6 @@ export default function StudentView() {
                     </button>
                 </div>
             </div>
-        </AdminLayout>
+        </>
     );
 }
