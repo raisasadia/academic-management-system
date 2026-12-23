@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import PageHeader from '../../components/PageHeader';
 import FormSection from '../../components/FormSection';
@@ -109,7 +109,12 @@ export default function StudentView() {
                     { label: 'Students', path: '/admin/students' },
                     { label: 'View Student' },
                 ]}
-            />
+            >
+                <Link to={`/admin/students/${student.id}/edit`} className="btn-primary">
+                    <Icon name="edit" className="h-4 w-4" />
+                    Edit Information
+                </Link>
+            </PageHeader>
 
             <div className="space-y-6">
                 {sections.map((section) => (
@@ -142,22 +147,13 @@ export default function StudentView() {
                     </FormSection>
                 ))}
 
-                <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
+                <div className="flex justify-end">
                     <button
                         type="button"
                         onClick={() => navigate('/admin/students')}
                         className="btn-secondary"
                     >
                         Close
-                    </button>
-
-                    <button
-                        type="button"
-                        onClick={() => navigate(`/admin/students/${student.id}/edit`)}
-                        className="btn-primary"
-                    >
-                        <Icon name="edit" className="h-4 w-4" />
-                        Edit Information
                     </button>
                 </div>
             </div>
