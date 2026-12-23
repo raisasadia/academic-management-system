@@ -6,6 +6,10 @@ import Icon from '../../components/Icon';
 import TeacherNotFound from './TeacherNotFound';
 import teachers from '../../data/teachers';
 import { departments } from '../../data/teacherOptions';
+import formatDate from '../../utils/formatDate';
+
+// Fields stored as "yyyy-mm-dd" that should be shown as "dd Mon yyyy"
+const dateFields = ['joiningDate', 'dateOfBirth'];
 
 // Each section: [fieldName, label]
 const sections = [
@@ -124,6 +128,10 @@ export default function TeacherView() {
 
                                 if (key === 'department') {
                                     value = departments.find((item) => item.value === value)?.label ?? value;
+                                }
+
+                                if (dateFields.includes(key)) {
+                                    value = formatDate(value);
                                 }
 
                                 return (

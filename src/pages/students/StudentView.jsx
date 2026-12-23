@@ -6,6 +6,10 @@ import Icon from '../../components/Icon';
 import StudentNotFound from './StudentNotFound';
 import students from '../../data/students';
 import { departments } from '../../data/studentOptions';
+import formatDate from '../../utils/formatDate';
+
+// Fields stored as "yyyy-mm-dd" that should be shown as "dd Mon yyyy"
+const dateFields = ['admissionDate', 'dateOfBirth'];
 
 // Each section: [fieldName, label]
 const sections = [
@@ -130,6 +134,10 @@ export default function StudentView() {
 
                                 if (key === 'department') {
                                     value = departments.find((item) => item.value === value)?.label ?? value;
+                                }
+
+                                if (dateFields.includes(key)) {
+                                    value = formatDate(value);
                                 }
 
                                 return (
