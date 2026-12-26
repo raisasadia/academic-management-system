@@ -49,10 +49,10 @@ The proposed technology stack is:
 
 | Layer | Technology |
 |---|---|
-| Backend | Laravel 11 |
+| Backend | Laravel 13 (PHP 8.4) |
 | Frontend | React 19 |
-| Integration | Inertia.js |
-| Database | MySQL |
+| Integration | Inertia.js 3 |
+| Database | MySQL / MariaDB |
 | Styling | Tailwind CSS 4 |
 | Additional UI | Bootstrap 5 where required |
 
