@@ -13,13 +13,11 @@ class DashboardController extends Controller
 {
     public function __invoke(): Response
     {
-        return Inertia::render('Dashboard', [
-            'counts' => [
-                'students' => Student::where('is_archive', false)->count(),
-                'teachers' => Teacher::where('is_archive', false)->count(),
-                'courses' => DB::table('courses')->where('is_archive', false)->count(),
-                'activeSemesters' => Semester::where('status', 'Active')->where('is_archive', false)->count(),
-            ],
-        ]);
+        $studentCount = Student::where('is_archive', false)->count();
+        $teacherCount = Teacher::where('is_archive', false)->count();
+        $courseCount = DB::table('courses')->where('is_archive', false)->count();
+        $activeSemesterCount = Semester::where('status', 'Active')->where('is_archive', false)->count();
+
+        return Inertia::render('Dashboard', compact('studentCount', 'teacherCount', 'courseCount', 'activeSemesterCount'));
     }
 }
