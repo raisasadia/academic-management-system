@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Guardian;
+use App\Models\Department;
+use App\Models\Program;
+use App\Models\Semester;
+use App\Models\AcademicSession;
 use App\Models\Student;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -13,22 +17,24 @@ class StudentController extends Controller
     private const RELATIONS = ['department', 'program', 'semester', 'academicSession'];
 
     public function index(): Response
-    {
-        $students = Student::with('department')
-            ->where('is_archive', false)
-            ->orderBy('student_id')
-            ->get()
-            ->map(fn (Student $student) => [
-                'id' => $student->id,
-                'studentId' => $student->student_id,
-                'fullName' => $student->full_name,
-                'department' => $student->department->department_code,
-                'personalEmail' => $student->personal_email ?? '',
-            ]);
-
-        return Inertia::render('students/StudentList', [
-            'students' => $students,
-        ]);
+    {   
+        $students = Student::leftJoin('departments', 'students.department_id', '=', 'departments.id')
+            ->leftJoin('semesters', 'students.semester_id', '=', 'semesters.id')
+            ->leftJoin('academic_sessions', 'students.academic_session_id', '=', 'academic_sessions.id')
+            ->select(
+                'students.id',
+                'students.student_id',
+                'students.full_name',
+                'students.personal_email',
+                'departments.department_code',
+                'departments.department_color_code',
+                'students.status'
+            )
+            ->get();
+        $departments = Department::select('id','department_code')
+            ->where('is_archive', 0)->get();
+// dd($students);
+        return Inertia::render('students/StudentList', compact('students', 'departments'));
     }
 
     public function create(): Response
@@ -39,7 +45,7 @@ class StudentController extends Controller
         ]);
     }
 
-    public function show(Student $student): Response
+    public function view(Student $student): Response
     {
         $student->load([...self::RELATIONS, 'guardians' => fn ($query) => $query->where('is_archive', false)]);
 

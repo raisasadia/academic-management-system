@@ -17,11 +17,11 @@ const recentNotices = [
 ];
 
 // `counts` comes from app/Http/Controllers/DashboardController.php
-export default function Dashboard({ studentCount, teacherCount, courseCount, activeSemesterCount }) {
+export default function Dashboard({ studentCount, teacherCount, departmentCount, activeSemesterCount }) {
     const stats = [
         { title: "Total Students", value: studentCount, icon: "student", tone: "bg-indigo-50 text-indigo-600" },
         { title: "Total Teachers", value: teacherCount, icon: "users", tone: "bg-emerald-50 text-emerald-600" },
-        { title: "Total Courses", value: courseCount, icon: "book", tone: "bg-amber-50 text-amber-600" },
+        { title: "Total Departments", value: departmentCount, icon: "book", tone: "bg-amber-50 text-amber-600" },
         { title: "Active Semesters", value: activeSemesterCount, icon: "building", tone: "bg-rose-50 text-rose-600" },
     ];
 

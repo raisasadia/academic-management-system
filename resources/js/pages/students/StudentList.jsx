@@ -4,27 +4,21 @@ import { Link } from '@inertiajs/react';
 import PageHeader from '../../components/PageHeader';
 import Icon from '../../components/Icon';
 import SearchInput from '../../components/SearchInput';
-import { departments } from '../../data/studentOptions';
-
-const departmentBadge = {
-    CSE: "badge-cse",
-    EEE: "badge-eee",
-    ICE: "badge-ice",
-    PHR: "badge-phr",
-};
 
 // `students` comes from StudentController@index (app/Http/Controllers/StudentController.php)
-export default function StudentList({ students }) {
+export default function StudentList({ students, departments }) {
     const [selectedDepartment, setSelectedDepartment] = useState("All");
     const [search, setSearch] = useState("");
 
     // Search and department filtering
     const filteredStudents = students.filter((student) => {
         const searchableText = [
-            student.studentId,
-            student.fullName,
-            student.personalEmail,
-            student.department
+            student.student_id,
+            student.full_name,
+            student.personal_email,
+            student.department_code,
+            student.department_color_code,
+            student.status
         ].join(" ").toLowerCase();
 
         const matchesSearch = searchableText.includes(
@@ -33,7 +27,7 @@ export default function StudentList({ students }) {
 
         const matchesDepartment =
             selectedDepartment === "All" ||
-            student.department === selectedDepartment;
+            student.department_code === selectedDepartment;
 
         return matchesSearch && matchesDepartment;
     });
@@ -74,8 +68,8 @@ export default function StudentList({ students }) {
                     >
                         <option value="All">All Departments</option>
                         {departments.map((department) => (
-                            <option key={department.value} value={department.value}>
-                                {department.value}
+                            <option key={department.id} value={department.department_code}>
+                                {department.department_code}
                             </option>
                         ))}
                     </select>
@@ -93,6 +87,7 @@ export default function StudentList({ students }) {
                                 <th className="table-th">Name</th>
                                 <th className="table-th">Department</th>
                                 <th className="table-th">Email</th>
+                                <th className="table-th">Status</th>
                                 <th className="table-th">Action</th>
                             </tr>
                         </thead>
@@ -105,17 +100,17 @@ export default function StudentList({ students }) {
                                     className="transition hover:bg-brand-50/50"
                                 >
                                     <td className="table-td font-mono text-muted">
-                                        {student.studentId}
+                                        {student.student_id}
                                     </td>
 
                                     <td className="table-td">
                                         <div className="flex items-center gap-3">
                                             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-700">
-                                                {student.fullName.charAt(0)}
+                                                {student.full_name.charAt(0)}
                                             </div>
 
                                             <span className="font-semibold">
-                                                {student.fullName}
+                                                {student.full_name}
                                             </span>
                                         </div>
                                     </td>
@@ -123,16 +118,20 @@ export default function StudentList({ students }) {
                                     <td className="table-td">
                                         <span
                                             className={
-                                                departmentBadge[student.department] ??
-                                                "badge-default"
+                                                `${student.department_color_code} ??
+                                                "badge-default"`
                                             }
                                         >
-                                            {student.department}
+                                            {student.department_code}
                                         </span>
                                     </td>
 
                                     <td className="table-td text-muted">
-                                        {student.personalEmail}
+                                        {student.personal_email}
+                                    </td>
+
+                                    <td className="table-td text-muted">
+                                        {student.status}
                                     </td>
 
                                     <td className="table-td">

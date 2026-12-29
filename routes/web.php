@@ -13,7 +13,7 @@ Route::prefix('admin')->group(function () {
     Route::get('/', DashboardController::class);
 
     // /admin/students, /admin/students/create, /admin/students/{id}, /admin/students/{id}/edit
-    Route::resource('students', StudentController::class)->only(['index', 'create', 'show', 'edit']);
+    Route::resource('students', StudentController::class)->only(['index', 'create', 'view', 'edit']);
     Route::resource('teachers', TeacherController::class)->only(['index', 'create', 'show', 'edit']);
 });
 
